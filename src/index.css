@@ -1,20 +1,26 @@
 :root {
-  --bg: #f4efe6;
-  --bg-accent: #ebe3d4;
-  --card: #fffdf9;
-  --ink: #1d1914;
-  --muted: #6d645a;
-  --line: #e3d8c8;
-  --line-strong: #cfc1ad;
-  --accent: #8d2f2a;
-  --accent-soft: #f6e8e4;
-  --bar: #c4b49a;
-  --bar-strong: #8d2f2a;
-  --shadow: 0 10px 30px rgba(54, 42, 28, 0.06);
-  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic,
-    "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
-  --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP",
-    "Noto Serif CJK JP", serif;
+  --bg: #eef4ff;
+  --bg-accent: #e4ecff;
+  --card: #ffffff;
+  --ink: #1b2140;
+  --muted: #5d6788;
+  --line: #e4e9f7;
+  --line-strong: #c9d3ee;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-soft: #eef0ff;
+  --coral: #ff6b4a;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --sky: #38bdf8;
+  --bar: #818cf8;
+  --bar-strong: #4f46e5;
+  --shadow: 0 16px 40px rgba(79, 70, 229, 0.12);
+  --shadow-soft: 0 10px 28px rgba(56, 80, 160, 0.1);
+  --sans: "Noto Sans JP", "M PLUS Rounded 1c", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  --display: "M PLUS Rounded 1c", "Noto Sans JP", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
   color: var(--ink);
   background: var(--bg);
   font-family: var(--sans);
@@ -36,8 +42,10 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   background:
-    radial-gradient(1200px 420px at 50% -80px, #fffaf2 0%, transparent 70%),
-    var(--bg);
+    radial-gradient(900px 420px at 8% -10%, #c7e7ff 0%, transparent 58%),
+    radial-gradient(780px 380px at 96% 4%, #f3d7ff 0%, transparent 55%),
+    radial-gradient(720px 360px at 50% 108%, #ffe4c7 0%, transparent 52%),
+    linear-gradient(180deg, #f7fbff 0%, #eef3ff 42%, #fff7ef 100%);
 }
 
 body {
@@ -56,4 +64,9 @@ a {
 
 img {
   max-width: 100%;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
