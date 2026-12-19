@@ -13,6 +13,12 @@ import {
 } from "./calc";
 import "./App.css";
 
+function verdictThemeClass(dailyCount: number): string {
+  if (dailyCount <= 3) return "verdict-fresh";
+  if (dailyCount <= 5) return "verdict-npc";
+  return "verdict-shachiku";
+}
+
 function App() {
   const [startAgeInput, setStartAgeInput] = useState<string>("22");
   const [currentAgeInput, setCurrentAgeInput] = useState<string>("25");
@@ -96,6 +102,10 @@ function App() {
   const maxMilestone = stats
     ? Math.max(...stats.milestones.map((m) => m.value), 1)
     : 1;
+  const progressPercent =
+    stats && stats.lifetimeCount > 0
+      ? Math.round((stats.elapsedCount / stats.lifetimeCount) * 100)
+      : 0;
 
   return (
     <div className="page">
@@ -220,7 +230,7 @@ function App() {
         </button>
       </section>
 
-      {stats && (
+      {stats && submitted && (
         <section
           className="results"
           ref={resultsRef}
@@ -270,7 +280,10 @@ function App() {
             <h2>いろんなものに換算すると</h2>
             <ul className="convert-list">
               <li>
-                <p className="convert-lead">原稿用紙</p>
+                <p className="convert-lead">
+                  <span aria-hidden="true">📝</span>
+                  原稿用紙
+                </p>
                 <p className="convert-title">
                   400字詰め原稿用紙 {formatNumber(stats.genkoPages)} 枚分
                 </p>
@@ -280,7 +293,10 @@ function App() {
                 </p>
               </li>
               <li>
-                <p className="convert-lead">打鍵数</p>
+                <p className="convert-lead">
+                  <span aria-hidden="true">⌨️</span>
+                  打鍵数
+                </p>
                 <p className="convert-title">
                   累計 {formatNumber(stats.totalKeystrokes)} 回のキー入力
                 </p>
@@ -290,7 +306,10 @@ function App() {
                 </p>
               </li>
               <li>
-                <p className="convert-lead">人件費換算</p>
+                <p className="convert-lead">
+                  <span aria-hidden="true">💴</span>
+                  人件費換算
+                </p>
                 <p className="convert-title">
                   約 {formatNumber(stats.wageCostYen)} 円分の「お世話代」
                 </p>
@@ -299,19 +318,38 @@ function App() {
                 </p>
               </li>
               <li>
-                <p className="convert-lead">これまでの消化</p>
+                <p className="convert-lead">
+                  <span aria-hidden="true">📈</span>
+                  これまでの消化
+                </p>
                 <p className="convert-title">
                   すでに {formatNumber(stats.elapsedCount)} 回を送信済み
                 </p>
                 <p className="convert-detail">
                   {stats.lifetimeCount > 0
-                    ? `生涯進捗 ${Math.round((stats.elapsedCount / stats.lifetimeCount) * 100)}%`
+                    ? `生涯進捗 ${progressPercent}%`
                     : "0%"}
                 </p>
+                <div
+                  className="progress"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progressPercent}
+                  aria-label="生涯進捗"
+                >
+                  <span
+                    className="progress-bar"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
               </li>
             </ul>
 
-            <aside className="verdict" aria-labelledby="verdict-heading">
+            <aside
+              className={`verdict ${verdictThemeClass(submitted.dailyCount)}`}
+              aria-labelledby="verdict-heading"
+            >
               <h2 id="verdict-heading">そんなあなたは、、、</h2>
               <p className="verdict-title">{stats.verdict.title}</p>
               <p className="verdict-message">{stats.verdict.message}</p>
@@ -348,13 +386,13 @@ function App() {
             <div className="share-actions">
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-copy"
                 onClick={handleCopy}
               >
                 {copied ? "コピーしました" : "シェア文をコピー"}
               </button>
               <a
-                className="btn btn-secondary"
+                className="btn btn-x"
                 href={tweetUrl}
                 target="_blank"
                 rel="noopener noreferrer"
