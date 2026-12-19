@@ -5,24 +5,8 @@
 }
 
 .hero {
-  padding: 6px 2px 20px;
+  padding: 8px 2px 20px;
   text-align: center;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 0 14px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ff6b4a 100%);
-  color: #fff;
-  font-family: var(--display);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
 }
 
 .hero h1 {

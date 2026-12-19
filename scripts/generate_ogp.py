@@ -90,31 +90,12 @@ def main() -> None:
 
     bold_path = first_existing(FONT_CANDIDATES_BOLD)
     regular_path = first_existing(FONT_CANDIDATES_REGULAR)
-    badge_font = font(bold_path, 28)
-    title_font = font(bold_path, 52)
+    title_font = font(bold_path, 54)
     subtitle_font = font(regular_path, 24)
     meta_font = font(regular_path, 22)
     chip_font = font(bold_path, 22)
 
-    badge = "生涯お世話計算機"
-    badge_bbox = draw.textbbox((0, 0), badge, font=badge_font)
-    badge_w = badge_bbox[2] - badge_bbox[0]
-    badge_h = badge_bbox[3] - badge_bbox[1]
-    badge_x, badge_y = 96, 78
-    pad_x, pad_y = 18, 10
-    draw.rounded_rectangle(
-        (
-            badge_x,
-            badge_y,
-            badge_x + badge_w + pad_x * 2,
-            badge_y + badge_h + pad_y * 2 + 4,
-        ),
-        radius=999,
-        fill="#4f46e5",
-    )
-    draw.text((badge_x + pad_x, badge_y + pad_y - 2), badge, font=badge_font, fill="#ffffff")
-
-    y = 156
+    y = 88
     title_lines = [
         ("あなたは一体何回", "#1b2140"),
         ("「いつもお世話になっております。」", "#4f46e5"),

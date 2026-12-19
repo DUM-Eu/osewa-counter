@@ -110,7 +110,6 @@ function App() {
   return (
     <div className="page">
       <header className="hero">
-        <p className="eyebrow">生涯お世話計算機</p>
         <h1>
           <span>あなたは一体何回</span>
           <span>「いつもお世話になっております。」</span>
