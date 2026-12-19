@@ -1,0 +1,59 @@
+:root {
+  --bg: #f4efe6;
+  --bg-accent: #ebe3d4;
+  --card: #fffdf9;
+  --ink: #1d1914;
+  --muted: #6d645a;
+  --line: #e3d8c8;
+  --line-strong: #cfc1ad;
+  --accent: #8d2f2a;
+  --accent-soft: #f6e8e4;
+  --bar: #c4b49a;
+  --bar-strong: #8d2f2a;
+  --shadow: 0 10px 30px rgba(54, 42, 28, 0.06);
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic,
+    "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP",
+    "Noto Serif CJK JP", serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(1200px 420px at 50% -80px, #fffaf2 0%, transparent 70%),
+    var(--bg);
+}
+
+body {
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+button,
+input,
+a {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
